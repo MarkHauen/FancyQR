@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Moxie QR — Cyberpunk Generator</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Moxie QR</h1>
+        <div class="subtitle">Generate custom QR codes</div>
+      </header>
+
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">Create QR</div>
+        </div>
+
+        <form action="/generate" method="post" style="display:grid;gap:12px;">
+          <div class="list-item" style="flex-direction:column;align-items:stretch;gap:8px;">
+            <div class="item-name">Text or URL</div>
+            <div class="item-info">
+              <textarea name="data" class="form-input" rows="3" placeholder="https://example.com">{{ data or '' }}</textarea>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+            <div style="flex:1;min-width:120px;">
+              <div class="item-meta">Box Size</div>
+              <input class="form-input" type="number" name="box_size" value="{{ box_size or 10 }}" min="1" max="40" />
+            </div>
+
+            <div style="flex:1;min-width:120px;">
+              <div class="item-meta">Border</div>
+              <input class="form-input" type="number" name="border" value="{{ border or 4 }}" min="0" max="20" />
+            </div>
+
+            <div style="flex:1;min-width:140px;">
+              <div class="item-meta">Fill Color</div>
+              <input class="form-input" type="color" name="fill_color" value="{{ fill_color or '#000000' }}" />
+            </div>
+
+            <div style="flex:1;min-width:140px;">
+              <div class="item-meta">Background</div>
+              <input class="form-input" type="color" name="back_color" value="{{ back_color or '#ffffff' }}" />
+            </div>
+          </div>
+
+          <div>
+            <button class="btn btn-start" type="submit">Generate</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="section">
+        <div class="section-header"><div class="section-title">Result</div></div>
+        <div class="list">
+          {% if error %}
+            <div class="empty">{{ error }}</div>
+          {% elif image_data %}
+            <div class="list-item" style="flex-direction:column;align-items:center;gap:12px;">
+              <img src="{{ image_data }}" alt="QR code" style="max-width:320px;border:4px solid rgba(255,255,255,0.03);" />
+            </div>
+          {% else %}
+            <div class="empty">No QR generated yet.</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <footer>
+        <div class="footer-clock">Moxie QR Service</div>
+      </footer>
+    </div>
+  </body>
+</html>
